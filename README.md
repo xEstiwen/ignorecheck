@@ -14,6 +14,16 @@ $ ignorecheck
 
 The exit code is `1` when source files are being ignored, `0` when the repository is clean and `2` on errors, so it works as a pre-push hook or a CI step.
 
+## Useful if you
+
+- publish repositories where a build output has the same name as a source directory
+- want a pre-push or CI guard against a bad ignore rule
+- inherit a repository and want to know what its `.gitignore` is hiding
+
+## Intent
+
+`ignorecheck` reports, it does not repair. It never edits `.gitignore` or touches the working tree.
+
 ## How it works
 
 It asks git which files are untracked and ignored (`git ls-files --others --ignored`), keeps those with a source file extension, skips directories where ignoring is the norm (`node_modules`, `dist`, `target`, `.venv`, and similar), and asks `git check-ignore -v` which rule is responsible. Findings are grouped by rule, so one bad line shows up once, with a count and a few example files.
@@ -68,6 +78,10 @@ Pin a released version instead of `@latest` for reproducible builds.
 go test ./...
 golangci-lint run
 ```
+
+## Contributing
+
+Bug reports and pull requests are welcome. For anything bigger than a fix, open an issue first so we can agree on the direction. Run `go test ./...` and `golangci-lint run` before sending a change, and add a test for the behaviour you touched.
 
 ## License
 
