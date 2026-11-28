@@ -28,8 +28,6 @@ The exit code is `1` when source files are being ignored, `0` when the repositor
 
 It asks git which files are untracked and ignored (`git ls-files --others --ignored`), keeps those with a source file extension, skips directories where ignoring is the norm (`node_modules`, `dist`, `target`, `.venv`, and similar), and asks `git check-ignore -v` which rule is responsible. Findings are grouped by rule, so one bad line shows up once, with a count and a few example files.
 
-It only reads. It does not modify the repository or `.gitignore`.
-
 ## Build
 
 ```bash
